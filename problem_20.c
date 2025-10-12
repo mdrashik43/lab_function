@@ -1,0 +1,38 @@
+#include <stdio.h>
+
+
+int IsPrime(int n) {
+    if (n <= 1) return 0;
+    for (int i = 2; i * i <= n; i++) {
+        if (n % i == 0) return 0;
+    }
+    return 1;
+}
+
+
+int GenNthPrime(int N) {
+    int count = 0;  
+    int num = 2;    
+
+    while (1) {
+        if (IsPrime(num)) {
+            count++;
+            if (count == N) {
+                return num;  
+            }
+        }
+        num++;
+    }
+}
+
+int main() {
+    int N;
+
+    printf("Enter N: ");
+    scanf("%d", &N);
+
+    int nthPrime = GenNthPrime(N);
+    printf("%dth Prime: %d\n", N, nthPrime);
+
+    return 0;
+}
